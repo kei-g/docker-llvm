@@ -8,7 +8,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for name in check-updates llvm-source; do
+          for name in check-updates keep-scheduled-workflows-enabled llvm-source; do
             gh workflow enable $name.yml
           done
         shell: bash
