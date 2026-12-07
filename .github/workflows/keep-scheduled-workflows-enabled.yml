@@ -1,0 +1,21 @@
+jobs:
+  enable-workflows:
+    name: Enable workflows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable target workflows
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for name in check-updates llvm-source; do
+            gh workflow enable $name.yml
+          done
+        shell: bash
+name: Keep Scheduled Workflow Enabled
+on:
+  schedule:
+    - cron: "15 2 4,19 * *"
+  workflow_dispatch:
+permissions:
+  actions: write
