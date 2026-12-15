@@ -78,7 +78,9 @@ jobs:
             datetime=$(
               jq -Mcr \
                   ".results[]|select(.digest==\"$digest\" and (.name|test(\"-[0-9]{14}$\"))).name|split(\"-\")|last" \
-                <<< $json
+                <<< $json \
+                | sort -n \
+                | tail -n1
             )
             [[ -z $datetime ]] \
               || {
