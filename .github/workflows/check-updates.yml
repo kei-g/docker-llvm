@@ -34,6 +34,13 @@ jobs:
     with:
       DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
       codename: noble
+  flang-runtime-resolute:
+    name: ubuntu-26.04
+    secrets: inherit
+    uses: ./.github/workflows/flang-runtime.yml
+    with:
+      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+      codename: resolute
   flang-runtime-trixie:
     name: debian-13
     secrets: inherit
@@ -42,7 +49,7 @@ jobs:
       DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
       codename: trixie
   patch:
-    if: ${{ needs.flang-runtime-bookworm.outputs.outdated == 'true' || needs.flang-runtime-bullseye.outputs.outdated == 'true' || needs.flang-runtime-focal.outputs.outdated == 'true' || needs.flang-runtime-jammy.outputs.outdated == 'true' || needs.flang-runtime-noble.outputs.outdated == 'true' || needs.flang-runtime-trixie.outputs.outdated == 'true' }}
+    if: ${{ needs.flang-runtime-bookworm.outputs.outdated == 'true' || needs.flang-runtime-bullseye.outputs.outdated == 'true' || needs.flang-runtime-focal.outputs.outdated == 'true' || needs.flang-runtime-jammy.outputs.outdated == 'true' || needs.flang-runtime-noble.outputs.outdated == 'true' || needs.flang-runtime-resolute.outputs.outdated == 'true' || needs.flang-runtime-trixie.outputs.outdated == 'true' }}
     name: Patch the description to DockerHub
     needs:
       - flang-runtime-bookworm
@@ -50,6 +57,7 @@ jobs:
       - flang-runtime-focal
       - flang-runtime-jammy
       - flang-runtime-noble
+      - flang-runtime-resolute
       - flang-runtime-trixie
     secrets: inherit
     uses: ./.github/workflows/patch.yml

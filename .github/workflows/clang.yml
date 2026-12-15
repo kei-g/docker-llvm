@@ -136,6 +136,7 @@ on:
           - focal
           - jammy
           - noble
+          - resolute
           - trixie
         required: true
         type: choice
