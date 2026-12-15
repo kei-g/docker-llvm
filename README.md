@@ -22,6 +22,7 @@ For each `<distro>-<version>` combination, the latest image is assigned two addi
 | ubuntu | 20.04 | focal |
 | ubuntu | 22.04 | jammy |
 | ubuntu | 24.04 | noble |
+| ubuntu | 26.04 | resolute |
 
 [docker-image]:https://img.shields.io/docker/v/snowstep/llvm?logo=docker
 [docker-url]:https://hub.docker.com/r/snowstep/llvm
