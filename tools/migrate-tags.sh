@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 image=snowstep/llvm
-for key in debian:bookworm debian:bullseye ubuntu:focal ubuntu:jammy ubuntu:noble; do
+for key in debian:bookworm debian:bullseye ubuntu:focal ubuntu:jammy ubuntu:noble ubuntu:resolute; do
 	distro=${key%:*}
 	codename=${key#*:}
 	version=$(
